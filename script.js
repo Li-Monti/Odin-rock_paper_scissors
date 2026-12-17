@@ -1,5 +1,3 @@
-<<<<<<< Updated upstream
-=======
 const computerScore = document.querySelector("#computer-score");
 let scoreC = 0;
 const humanScore = document.querySelector("#human-score");
@@ -89,8 +87,6 @@ function getRandomInt(max){
 }
 
 
-
-
 function playRound(){
     const human = value;
     const computer = getComputerChoice();
@@ -177,6 +173,3 @@ function playGame(){
     }
 }
 }
-
-
->>>>>>> Stashed changes
