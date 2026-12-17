@@ -1,11 +1,10 @@
-<<<<<<< Updated upstream
-=======
+
 const computerScore = document.querySelector("#computer-score");
 let scoreC = 0;
 const humanScore = document.querySelector("#human-score");
 let scoreH = 0;
 const gameButtons = document.querySelectorAll(".buttonGame");
-
+const optionsPanel = document.querySelector("#options");
 const infoWinner = document.querySelector("#info-winner");
 
 const textRound = document.querySelector("#rounds");
@@ -14,6 +13,8 @@ let maxRounds =5;
 
 const playButton = document.querySelector("#playButton");
 const resetButton = document.querySelector("#resetButton");
+resetButton.remove()
+
 let value = "";
 //Deshabilitamos los botones del juego
 gameButtons.forEach((button)=>{
@@ -27,9 +28,8 @@ playButton.addEventListener("click", ()=>{
     });
     
     //Desactivamos el boton de play
-    playButton.disabled= true;
-
-
+    playButton.remove()
+    optionsPanel.appendChild(resetButton);
     //seteamos en cero los valores
     textRound.innerHTML = `<h2>Round: ${round}/${maxRounds}</h2>`
     
@@ -49,23 +49,18 @@ gameButtons.forEach((button)=>{
 
 
 resetButton.addEventListener("click", ()=>{
-    maxRounds = 0;
-    round = 0;
-    scoreC = 0;
-    scoreH = 0;
-    textRound.innerHTML = `<h2>Round: ${round}/${maxRounds}</h2>`
+
+    resetButton.remove()
+    optionsPanel.appendChild(playButton);
+
     
-    computerScore.textContent = `Computer: ${scoreC}`;
-    humanScore.textContent = `Human: ${scoreH}`;
-    infoWinner.textContent = "";
-
-    resetButton.disabled = true;
-
     gameButtons.forEach((button)=>{
     button.disabled = true;
     });
 
     playButton.disabled = false;
+
+    window.location.reload();
 });
 
 
@@ -177,6 +172,3 @@ function playGame(){
     }
 }
 }
-
-
->>>>>>> Stashed changes
