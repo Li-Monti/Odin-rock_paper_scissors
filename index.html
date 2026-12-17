@@ -11,13 +11,13 @@
   <body>
 
     <div id="container">
-      <div class="title">
+      <div class="title" id="primalTitle">
         <h1>Rock paper and scissors game</h1>
       </div>
 
       <div id="info-game">
         
-        <div class="info">
+        <div class="info" id="rounds">
           <h2>Round:</h2>
         </div>
 
@@ -25,23 +25,29 @@
           <p id="computer-score">Computer:</p>
           <p id="human-score">Human:</p>
         </div>
-      
+      <div id="info-winner">
+        <p>Winner round:</p>
+      </div>
       </div>
 
       <div id="info-options">
-        <div class="title">
+        <div class="title" id="secondTitle">
           <h2>Choose one:</h2>
         </div>
 
-        <div class="buttons">
-          <button id="rock">Rock</button>
-          <button id="paper">Paper</button>
-          <button id="scissors">Scissors</button>
+        <div class="buttons"> 
+          <button class= "buttonGame" id="rock">Rock</button>
+          <button class= "buttonGame" id="paper">Paper</button>
+          <button class= "buttonGame" id="scissors">Scissors</button>
         </div>
       </div>
 
-
+      <div id="options">
+        <button id="playButton">Play</button>
+        <button id="resetButton">Reset</button>
+      </div>
+      
     </div>
-
+      
   </body>
 </html>
