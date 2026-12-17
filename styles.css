@@ -1,0 +1,104 @@
+*{
+    box-sizing: border;
+    
+}
+
+#container{
+    width: 500px;
+    background-color: rgba(58, 51, 122, 0.541);
+    margin: auto;
+    border: 2px solid rgb(0, 0, 0);
+    border-radius: 10px;
+    padding: 15px;
+}
+
+#primalTitle{
+    color: azure;
+    text-align: center;
+}
+
+#secondTitle{
+    color: azure;
+    text-align: center;
+}
+
+/* Texto de la informacion de la partida */
+#info-game{
+    text-align: center;
+    color: azure;
+}
+
+/* Texto de las opciones del juego */
+#info-options{
+    margin: 10px 10px 20px 10px;
+    background-color: rgb(130, 145, 184);
+    box-shadow: 1px 4px rgb(219, 231, 231);
+    border: 2px solid rgb(219, 231, 231);
+    padding: 20px;
+}
+
+#info-game{
+    margin: 10px 10px 20px 10px;
+    background-color: rgb(156, 159, 204);
+    box-shadow: 1px 4px rgb(219, 231, 231);
+    border: 2px solid rgb(219, 231, 231);
+    padding: 20px;
+}
+
+#info-game{
+    height: 150px;
+}
+
+#info-score{
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+}
+
+#options {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+
+
+/* Bonotes PLAY y Start */
+#options button {
+    background-color: rgb(190, 190, 190);
+    color: black;
+}
+
+#info-options button{
+    color: rgb(255, 169, 169);
+    background-color: rgb(104, 86, 86);
+}
+
+.buttons{
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    
+}
+
+button{
+    width: 100px;
+    height: 30px;
+    border-radius: 5px;
+    background-color: rgb(224, 224, 224);
+    border: 1px solid grey;
+    box-shadow: 1px 2px grey;
+    
+}
+
+
+.button-press{
+    width: 100px;
+    height: 30px;
+    border-radius: 5px;
+    background-color: rgb(224, 224, 224);
+    border: 1px solid grey;
+    box-shadow: 1px 2px grey;
+    margin-top:2px;    
+}
+

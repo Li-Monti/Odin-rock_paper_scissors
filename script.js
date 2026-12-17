@@ -1,3 +1,74 @@
+<<<<<<< Updated upstream
+=======
+const computerScore = document.querySelector("#computer-score");
+let scoreC = 0;
+const humanScore = document.querySelector("#human-score");
+let scoreH = 0;
+const gameButtons = document.querySelectorAll(".buttonGame");
+
+const infoWinner = document.querySelector("#info-winner");
+
+const textRound = document.querySelector("#rounds");
+let round = 0;
+let maxRounds =5;
+
+const playButton = document.querySelector("#playButton");
+const resetButton = document.querySelector("#resetButton");
+let value = "";
+//Deshabilitamos los botones del juego
+gameButtons.forEach((button)=>{
+    button.disabled = true;
+})
+
+playButton.addEventListener("click", ()=>{
+    //Reactivamos los botones del juego
+    gameButtons.forEach((button)=>{
+        button.disabled = false;
+    });
+    
+    //Desactivamos el boton de play
+    playButton.disabled= true;
+
+
+    //seteamos en cero los valores
+    textRound.innerHTML = `<h2>Round: ${round}/${maxRounds}</h2>`
+    
+    computerScore.textContent = `Computer: ${scoreC}`;
+    humanScore.textContent = `Human: ${scoreH}`;
+
+});
+
+
+gameButtons.forEach((button)=>{
+    button.addEventListener("click",()=>{
+        value = button.id;
+        
+        playGame();
+    });
+});
+
+
+resetButton.addEventListener("click", ()=>{
+    maxRounds = 0;
+    round = 0;
+    scoreC = 0;
+    scoreH = 0;
+    textRound.innerHTML = `<h2>Round: ${round}/${maxRounds}</h2>`
+    
+    computerScore.textContent = `Computer: ${scoreC}`;
+    humanScore.textContent = `Human: ${scoreH}`;
+    infoWinner.textContent = "";
+
+    resetButton.disabled = true;
+
+    gameButtons.forEach((button)=>{
+    button.disabled = true;
+    });
+
+    playButton.disabled = false;
+});
+
+
 
 
 function getComputerChoice(){
@@ -5,9 +76,9 @@ function getComputerChoice(){
 
     switch(choice){
         case 0:
-            return "paper";
-        case 1:
             return "rock";
+        case 1:
+            return "paper";
         case 2:
             return "scissors"
     };
@@ -17,36 +88,20 @@ function getRandomInt(max){
     return Math.floor(Math.random() * max)
 }
 
-function getHumanChoice(){
-    let choice = prompt("Rock, Paper and Scissors");
-    if(choice==="rock"){
-        return "rock";
 
-    }else if(choice === "paper"){
-        return "paper"
-    
-    }else if(choice === "scissors"){
-        return "scissors"
-    }else{
-        alert("Invalido")
-        choice = prompt("Rock, Paper and Scissors")
-    }
-    return choice
-}
 
 
 function playRound(){
-    const human = getHumanChoice();
+    const human = value;
     const computer = getComputerChoice();
-
-    console.log(`Human: ${human}`)
-    console.log(`Computer: ${computer}`)
 
     return winnerRound(human, computer)
     
 }
 
 function winnerRound(human, computer){
+    console.log(human);
+    console.log(computer);
     if(human === computer){
         return "tie"
     }
@@ -66,41 +121,62 @@ function winnerRound(human, computer){
     if(human==="scissors" && computer === "paper"){
         return "human"
     }else if(computer ==="scissors" && human ==="paper"){
-        return computer;
+        return "computer";
     }
 }
 
 function playGame(){
-    let humanScore = 0;
-    let computerScore = 0;
+    // console.log(round)
+    round++;
+    console.log(scoreH);
+    console.log(scoreC)
+    if(round===maxRounds){
+        endGame();
+    }
 
+    textRound.innerHTML = `<h2>Round: ${round}/${maxRounds}</h2>`
+
+    let winner = playRound();
+    
+    if (winner == "tie"){
+        infoWinner.textContent = `Ganador: empate!!`;
+        maxRounds++;
+        return
+    }
+
+    if(winner === "human"){
+        scoreH++;
+        humanScore.textContent = `Human: ${scoreH}`;
+        infoWinner.textContent = `Ganador: ${winner}`;
+    }else if(winner = "computer"){
+        scoreC++;
+        computerScore.textContent = `Computer: ${scoreC}`;
+        infoWinner.textContent = `Ganador: ${winner}`;
+    }
+    
     
 
-    for(let i =0;i<5;i++){
-        winner = playRound();
+    function endGame(){
 
-        if(winner === "human"){
-            humanScore++;
-            console.log(`Score: ${humanScore}-${computerScore}`)
-            console.log("-----------------------------------------")
+    gameButtons.forEach((button)=>{
+        button.disabled = true;
+    })
 
-        }else if(winner = "computer"){
-            computerScore++;
-            console.log(`Score: ${humanScore}-${computerScore}`)
-            console.log("-----------------------------------------")
-        }else{
-            console.log("it's a tie")
-            console.log(`Score: ${humanScore}-${computerScore}`)
-            console.log("-----------------------------------------")
-        }
+    playButton.disabled = true;
+
+
+    if(scoreH === scoreC){
+        setTimeout(()=>{alert("Es un empate")},2500);
+        
+    }else if(scoreH > scoreC){
+        setTimeout(()=>{alert("Ganaste")},2500);
+
+    }else if (scoreC > scoreH){
+        setTimeout(()=>{alert("La computadora gano")},2500);
+    
     }
-    if(humanScore === computerScore){
-        console.log("It's a tie")
-    }else if(humanScore > computerScore){
-        console.log("You win")
-    }else if (computerScore > humanScore){
-        console.log("Computer win")
-    }
-
-
 }
+}
+
+
+>>>>>>> Stashed changes
